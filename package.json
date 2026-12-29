@@ -1,0 +1,13 @@
+{
+  "name": "@geniusdynamics/gw-plugin-email-inbuxa",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Planned standards-based Inbuxa mail adapter for Gen Workspace",
+  "type": "module",
+  "license": "MIT",
+  "author": "Genius Dynamics",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geniusdynamics/gw-plugin-email-inbuxa.git"
+  }
+}
