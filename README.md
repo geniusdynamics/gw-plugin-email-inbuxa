@@ -1,6 +1,6 @@
 # Inbuxa mail for Gen Workspace
 
-**Status: planned.** This repository is an MIT-licensed project skeleton. It does not contain an installable plugin or a working mail integration.
+**Status: planned.** This repository is an MIT-licensed project skeleton for [Gen Workspace](https://github.com/geniusdynamics/gen-workspace). It does not contain an installable plugin or a working mail integration and is not listed in the [Gen Workspace Extensions catalog](https://github.com/geniusdynamics/gen-workspace-extensions#excluded-entries).
 
 The planned adapter will let the Gen Workspace Mail app use Inbuxa as the authoritative mailbox service through JMAP ([RFC 8620](https://www.rfc-editor.org/rfc/rfc8620) and [RFC 8621](https://www.rfc-editor.org/rfc/rfc8621)). In external mode, mailbox changes will update a tenant- and account-scoped Drizzle read model; writes and attachment blobs will stay with Inbuxa. Saving an attachment to Gen Drive will be an explicit, separately authorized copy. Tenant provisioning selects `PROVIDER_MAIL=inbuxa`; native mail remains a separate option.
 
@@ -8,7 +8,9 @@ The planned adapter will let the Gen Workspace Mail app use Inbuxa as the author
 
 The current Workspace resolver maps the repository key `geniusdynamics/gw-plugin-email-inbuxa` to the future `mailflare.id` `gw-plugin-email-inbuxa`. `inbuxa` is the separate provider-policy value, not the manifest ID.
 
-The current Workspace SDK's `./mail` export contract covers mail transport, intake, and domain provider setup. It does not define the authenticated mailbox and synchronization interface needed here. That host integration and its SDK compatibility must be verified before a release declares a manifest or connector export.
+For a future implementation, use the private, host-provided `@genius/workspace-plugin-sdk` with a Gen Workspace checkout that supports it. Older hosts may expose only `@mailflare/plugin-sdk`.
+
+The Workspace SDK's `./mail` export contract covers mail transport, intake, and domain provider setup. It does not define the authenticated mailbox and synchronization interface needed here. That host integration and its SDK compatibility must be verified before a release declares a manifest or connector export.
 
 ## Interoperability boundary
 
